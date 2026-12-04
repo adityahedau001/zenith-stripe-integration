@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Zenith</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b1020;color:#eef1ff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}
+a{color:#6c8cff}</style></head>
+<body><div><h1>🎉 You're in!</h1><p id="msg">Confirming your subscription…</p><a href="/">Go to dashboard</a></div>
+<script>
+const id = new URLSearchParams(location.search).get('session_id');
+fetch('/api/checkout-session?session_id='+encodeURIComponent(id),{headers:{'x-user-id':'demo-user-1'}})
+ .then(r=>r.json()).then(d=>{
+   document.getElementById('msg').textContent = d.status==='complete'
+     ? `Thanks! A receipt will be sent to ${d.email||'your email'}.` : 'We are still processing your payment.';
+ }).catch(()=>document.getElementById('msg').textContent='Thanks for subscribing!');
+</script></body></html>
